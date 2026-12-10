@@ -2,7 +2,7 @@ name: Monorepo CI Pipeline
 on:
   push:
     branches:
-      - main
+      - master
 permissions:
   contents: read
 concurrency:
@@ -33,8 +33,6 @@ jobs:
           SERVICES=()
           ALL_SERVICES=(
             auth
-            book
-            order
             notification
             review
           )
