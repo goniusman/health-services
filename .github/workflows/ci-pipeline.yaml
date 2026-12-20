@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 env:
   REGISTRY: docker.io
-  IMAGE_NAMESPACE: healthlink
+  IMAGE_NAMESPACE: goniusman
 
 ################################################################################
 # DETECT CHANGES
@@ -32,9 +32,9 @@ jobs:
         run: |
           SERVICES=()
           ALL_SERVICES=(
-            auth
-            notification
-            review
+            hauth
+            hnotification
+            hreview
           )
           for service in "${ALL_SERVICES[@]}"
           do
@@ -120,4 +120,3 @@ jobs:
               "services": ${{ needs.detect-changes.outputs.services }},
               "sha": "${{ github.sha }}"
             }
-            
