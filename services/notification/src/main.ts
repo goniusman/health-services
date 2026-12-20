@@ -39,7 +39,7 @@ async function bootstrap() {
   //     queue: 'notification_email_queue', // Isolated queue
   //     queueOptions: {
   //       channelOptions: {
-  //         exchange: 'bookverse_global_exchange', // Binds to the same global exchange
+  //         exchange: 'healthlink_global_exchange', // Binds to the same global exchange
   //         exchangeType: 'fanout',
   //       },
   //     },

@@ -30,9 +30,9 @@ services:
     # environment:
     #   DB_HOST: postgres
     #   DB_PORT: 5432
-    #   DB_USERNAME: bookverse
-    #   DB_PASSWORD: bookverse
-    #   DB_NAME: bookverse_auth
+    #   DB_USERNAME: healthlink
+    #   DB_PASSWORD: healthlink
+    #   DB_NAME: healthlink_auth
     depends_on:
       - postgres
       - rabbitmq
@@ -45,7 +45,7 @@ services:
     # env_file:
     #   - ./services/book/.env
     environment:
-      - MONGO_URL=mongodb://mongodb:27017/bookverse_books
+      - MONGO_URL=mongodb://mongodb:27017/healthlink_books
     depends_on:
       - mongodb
 
@@ -57,7 +57,7 @@ services:
     # env_file:
     #   - ./services/order/.env
     environment:
-      - MONGO_URL=mongodb://mongodb:27017/bookverse_books
+      - MONGO_URL=mongodb://mongodb:27017/healthlink_books
       - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672
     depends_on:
       - mongodb
@@ -86,9 +86,9 @@ services:
     environment:
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_USERNAME: bookverse
-      DB_PASSWORD: bookverse
-      DB_NAME: bookverse_auth
+      DB_USERNAME: healthlink
+      DB_PASSWORD: healthlink
+      DB_NAME: healthlink_auth
     depends_on:
       - postgres
 
@@ -100,22 +100,22 @@ services:
     env_file:
       - ./services/review/.env
     environment:
-      - MONGO_URL=mongodb://mongodb:27017/bookverse_books
+      - MONGO_URL=mongodb://mongodb:27017/healthlink_books
       # DB_HOST: postgres
       # DB_PORT: 5432
-      # DB_USERNAME: bookverse
-      # DB_PASSWORD: bookverse
-      # DB_NAME: bookverse_auth
+      # DB_USERNAME: healthlink
+      # DB_PASSWORD: healthlink
+      # DB_NAME: healthlink_auth
     depends_on:
       - mongodb
 
   postgres:
     image: postgres:16
-    container_name: bookverse-postgres
+    container_name: healthlink-postgres
     environment:
-      POSTGRES_USER: bookverse
-      POSTGRES_PASSWORD: bookverse
-      POSTGRES_DB: bookverse_auth
+      POSTGRES_USER: healthlink
+      POSTGRES_PASSWORD: healthlink
+      POSTGRES_DB: healthlink_auth
     ports:
       - "5432:5432"
     volumes:
@@ -128,9 +128,9 @@ services:
   #   ports:
   #     - "5432:5432"
   #   environment:
-  #     POSTGRES_USER: bookverse
-  #     POSTGRES_PASSWORD: bookverse
-  #     POSTGRES_DB: bookverse_auth
+  #     POSTGRES_USER: healthlink
+  #     POSTGRES_PASSWORD: healthlink
+  #     POSTGRES_DB: healthlink_auth
   #     # Configures access rules to allow replication protocols from any IP internally
   #     POSTGRES_HOST_AUTH_METHOD: "scram-sha-256
 
@@ -227,7 +227,7 @@ services:
 
   mongodb:
     image: mongo:7
-    container_name: bookverse-mongo
+    container_name: healthlink-mongo
     ports:
       - "27018:27017"
     volumes:
@@ -235,7 +235,7 @@ services:
 
   redis:
     image: redis:7
-    container_name: bookverse-redis
+    container_name: healthlink-redis
     ports:
       - "6379:6379"
     volumes:
@@ -243,7 +243,7 @@ services:
 
   rabbitmq:
     image: rabbitmq:3-management
-    container_name: bookverse-rabbitmq
+    container_name: healthlink-rabbitmq
     ports:
       - "5672:5672"
       - "15672:15672"

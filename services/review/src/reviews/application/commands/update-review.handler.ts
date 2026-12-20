@@ -39,7 +39,7 @@ export class UpdateReviewHandler implements ICommandHandler<UpdateReviewCommand>
 
     // 🛡️ Rule: If rating changes -> Recalculate book average rating
     if (initialRating !== rating) {
-      await this.amqpConnection.publish('bookverse_global_exchange', 'book_rating_changed', {
+      await this.amqpConnection.publish('healthlink_global_exchange', 'book_rating_changed', {
         bookId: review.bookId,
       });
     }

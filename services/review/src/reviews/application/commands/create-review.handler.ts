@@ -49,7 +49,7 @@ export class CreateReviewHandler implements ICommandHandler<CreateReviewCommand>
     // 4. Asynchronous Event Dispatches (RabbitMQ Pipeline Actions)
     if (requiresModeration) {
       // 🛡️ Rule: Send moderation request via Broker
-      await this.amqpConnection.publish('bookverse_global_exchange', 'review_moderation_requested', {
+      await this.amqpConnection.publish('healthlink_global_exchange', 'review_moderation_requested', {
         reviewId: review.id,
         comment: review.comment,
       });
@@ -58,12 +58,12 @@ export class CreateReviewHandler implements ICommandHandler<CreateReviewCommand>
     // 🛡️ Rule: Notify followers when review is published
     // 🛡️ Rule: Recalculate book average rating (Initial computation call)
     await Promise.all([
-      this.amqpConnection.publish('bookverse_global_exchange', 'review_published', {
+      this.amqpConnection.publish('healthlink_global_exchange', 'review_published', {
         reviewId: review.id,
         author: userId,
         bookId: bookId,
       }),
-      this.amqpConnection.publish('bookverse_global_exchange', 'book_rating_changed', {
+      this.amqpConnection.publish('healthlink_global_exchange', 'book_rating_changed', {
         bookId: bookId,
       })
     ]);

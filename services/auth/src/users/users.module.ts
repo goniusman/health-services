@@ -16,14 +16,14 @@ import { Role } from '../auth/entities/role.entity';
       useFactory: (configService: ConfigService) => ({
         exchanges: [
           {
-            name: 'bookverse_global_exchange',
+            name: 'healthlink_global_exchange',
             type: 'direct',
           },
         ],
         queues: [
           {
             name: 'user_created_queue',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'user.created',
           },
         ],

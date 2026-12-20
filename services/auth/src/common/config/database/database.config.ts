@@ -11,7 +11,7 @@
 //   replication: {
 //     // 1. All Write commands go to the Primary Service
 //     master: {
-//       host: configService.get<string>('DB_MASTER_HOST'), // e.g., "bookverse-postgresql-primary"
+//       host: configService.get<string>('DB_MASTER_HOST'), // e.g., "healthlink-postgresql-primary"
 //       port: configService.get<number>('DB_MASTER_PORT', 5432), // K8s service internal port
 //       username: configService.get<string>('DB_USERNAME'),
 //       password: configService.get<string>('DB_PASSWORD'),
@@ -21,7 +21,7 @@
 //     // 2. All Read commands go to the Read Replica Load-Balancer Service
 //     slaves: [
 //       {
-//         host: configService.get<string>('DB_REPLICA_HOST'), // e.g., "bookverse-postgresql-read"
+//         host: configService.get<string>('DB_REPLICA_HOST'), // e.g., "healthlink-postgresql-read"
 //         port: configService.get<number>('DB_REPLICA_PORT', 5432), // K8s service internal port
 //         username: configService.get<string>('DB_USERNAME'),
 //         password: configService.get<string>('DB_PASSWORD'),

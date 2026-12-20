@@ -1,4 +1,4 @@
-name: Monorepo CI Pipeline
+name: HealthLink CI Pipeline
 on:
   push:
     branches:
@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 env:
   REGISTRY: docker.io
-  IMAGE_NAMESPACE: goniusman
+  IMAGE_NAMESPACE: healthlink
 
 ################################################################################
 # DETECT CHANGES
@@ -109,14 +109,15 @@ jobs:
       needs.build-and-push.result == 'success'
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger GitOps
+      - name: Trigger HealthLink
         uses: peter-evans/repository-dispatch@v3
         with:
           token: ${{ secrets.GITOPS_PAT }}
-          repository: goniusman/GitOps
+          repository: goniusman/health-infra
           event-type: update-images
           client-payload: >-
             {
               "services": ${{ needs.detect-changes.outputs.services }},
               "sha": "${{ github.sha }}"
             }
+            

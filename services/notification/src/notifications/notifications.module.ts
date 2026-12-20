@@ -19,24 +19,24 @@ import { EmailModule } from '../email/email.module';
       useFactory: (configService: ConfigService) => ({
         exchanges: [
           {
-            name: 'bookverse_global_exchange',
+            name: 'healthlink_global_exchange',
             type: 'direct',
           },
         ],
         queues: [
           {
             name: 'notification_success_email_queue',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'inventory_reserved',
           },
           {
             name: 'notification_failure_email_queue',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'inventory_failed',
           },
           {
             name: 'notification_review_queue',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'review_created',
           },
         ],

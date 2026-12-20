@@ -21,7 +21,7 @@ export class NotificationConsumer {
     //   }
 
     @RabbitSubscribe({
-        exchange: 'bookverse_global_exchange',
+        exchange: 'healthlink_global_exchange',
         routingKey: 'inventory_reserved',
         queue: 'notification_success_email_queue',
     })
@@ -36,7 +36,7 @@ export class NotificationConsumer {
     }
 
     @RabbitSubscribe({
-        exchange: 'bookverse_global_exchange',
+        exchange: 'healthlink_global_exchange',
         routingKey: 'inventory_failed',
         queue: 'notification_failure_email_queue',
     })
@@ -51,7 +51,7 @@ export class NotificationConsumer {
 
 
     @RabbitSubscribe({
-        exchange: 'bookverse_global_exchange',
+        exchange: 'healthlink_global_exchange',
         routingKey: 'review_created', // 🔑 Matches the queue mapping routingKey precisely
         queue: 'notification_review_queue',
     })

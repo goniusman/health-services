@@ -73,7 +73,7 @@ export class UsersService {
   // }
 
   @RabbitRPC({
-    exchange: 'bookverse_global_exchange',
+    exchange: 'healthlink_global_exchange',
     routingKey: 'user.validate',
     queue: 'user_rpc_queue',
   })

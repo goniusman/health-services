@@ -24,7 +24,7 @@ import { HealthModule } from './health/health.module';
 
     MongooseModule.forRoot(
       process.env.MONGO_REVIEWS_URL ||
-      'mongodb://localhost:27018/bookverse_reviews',
+      'mongodb://localhost:27018/healthlink_reviews',
     ),
     // PrometheusModule.register({
     //   path: '/metrics',

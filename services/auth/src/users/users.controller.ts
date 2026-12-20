@@ -25,7 +25,7 @@ export class UsersController {
     try {
       const user: any = await this.usersService.create(createUserDto);
 
-      this.amqpConnection.publish('bookverse_global_exchange', 'user.created', {
+      this.amqpConnection.publish('healthlink_global_exchange', 'user.created', {
         userId: user?.id,
         name: user?.name,
         email: user?.email,

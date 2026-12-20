@@ -53,24 +53,24 @@ const QueryHandlers = [GetReviewByIdHandler, GetReviewsByProductHandler];
       useFactory: (configService: ConfigService) => ({
         exchanges: [
           {
-            name: 'bookverse_global_exchange',
+            name: 'healthlink_global_exchange',
             type: 'direct',
           },
         ],
         queues: [
           {
             name: 'review_moderation_requested',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'review_moderation_requested',
           },
           {
             name: 'review_book_rating_changed',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'book_rating_changed',
           },
           {
             name: 'review_published',
-            exchange: 'bookverse_global_exchange',
+            exchange: 'healthlink_global_exchange',
             routingKey: 'review_published',
           },
           
