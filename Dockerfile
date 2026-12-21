@@ -17,9 +17,6 @@ RUN npm run build --workspace=@my-app/shared
 RUN npm run build --workspace=${SERVICE_NAME}
 
 
-
-
-
 # --- Stage 2: Prod-Deps Stage (Installs strictly production node_modules) ---
 FROM node:22-alpine AS prod-deps
 WORKDIR /usr/src/app
@@ -32,7 +29,6 @@ COPY services/${SERVICE_NAME}/package*.json ./services/${SERVICE_NAME}/
 
 # Install ONLY production dependencies
 RUN npm install --omit=dev --legacy-peer-deps
-
 
 
 # --- Stage 3: Runner Stage (Final lightweight image) ---
@@ -64,6 +60,13 @@ CMD ["sh", "-c", "node services/${TARGET_SERVICE}/dist/main.js"]
 
 
 
+
+
+
+
+
+
+
 # FROM node:22-alpine
 # WORKDIR /app
 # # Copy dependency configurations
@@ -78,9 +81,6 @@ CMD ["sh", "-c", "node services/${TARGET_SERVICE}/dist/main.js"]
 
 # # Execute the compiled production bundle
 # CMD ["node", "dist/src/main"]
-
-
-
 
 
 # # --- STAGE 1: Build the application ---
