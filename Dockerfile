@@ -54,7 +54,7 @@ USER node
 
 EXPOSE 3000
 
-CMD ["sh", "-c", "node services/${TARGET_SERVICE}/dist/main.js"]
+CMD ["sh", "-c", "exec node services/${TARGET_SERVICE}/dist/main.js"]
 
 
 

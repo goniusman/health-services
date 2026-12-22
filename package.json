@@ -13,9 +13,9 @@
     "infra:down": "docker-compose down",
     "shared:build": "npm run build --workspace=@my-app/shared",
 
-    "auth:migration:generate": "npm run migration:generate --workspace=auth",
-    "auth:migration:run": "npm run migration:run --workspace=auth",
-    "auth:migration:revert": "npm run migration:revert --workspace=auth",
+    "auth:migration:generate": "npm run migration:generate --workspace=hauth",
+    "auth:migration:run": "npm run migration:run --workspace=hauth",
+    "auth:migration:revert": "npm run migration:revert --workspace=hauth",
 
     "auth:dev": "npm run shared:build && npm run start:dev --workspace=hauth",
     "auth:build": "npm run shared:build && npm run build --workspace=hauth",
