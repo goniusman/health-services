@@ -80,6 +80,6 @@ async function bootstrap() {
   // app.useGlobalFilters(new GlobalExceptionFilter());
   app.listen()
   console.log('📨 Notification Service running (event consumer only)')
-
+   
 }
 bootstrap();
