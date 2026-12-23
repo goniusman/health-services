@@ -38,7 +38,8 @@
     "@golevelup/nestjs-rabbitmq": "^9.0.2",
     "amqplib": "^0.10.4", 
     "@nestjs/microservices": "^11.0.0",
-    "amqp-connection-manager": "^4.1.14"
+    "amqp-connection-manager": "^4.1.14",
+    "@opentelemetry/sdk-node": "^0.220.0"
   },
   "devDependencies": {
     "@nestjs/cli": "^10.0.0",
